@@ -1,9 +1,10 @@
-/* theme switcher — classic blue / halloween */
+/* theme switcher — classic blue / halloween / christmas */
 (function () {
   var STORAGE_KEY = 'fbrp_theme';
   var LOGOS = {
     default: 'FBRP.png',
-    halloween: 'FBRP-Halloween.png'
+    halloween: 'FBRP-Halloween.png',
+    christmas: 'FBRP-Christmas.png'
   };
 
   /* halloween side decorations — pumpkins & ghosts peeking from the edges */
@@ -40,6 +41,40 @@
     return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
   }
 
+  /* christmas side decorations — gift, candy cane, snowflake & bauble */
+  var SVG_GIFT = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 116">' +
+    '<rect x="16" y="40" width="78" height="66" rx="6" fill="#1e7a45"/>' +
+    '<rect x="16" y="62" width="78" height="14" fill="#b3271e"/>' +
+    '<rect x="47" y="40" width="16" height="66" fill="#b3271e"/>' +
+    '<rect x="10" y="26" width="90" height="20" rx="5" fill="#155c34"/>' +
+    '<rect x="47" y="26" width="16" height="20" fill="#b3271e"/>' +
+    '<path d="M55 28c-10-16-34-14-31-1 2 11 23 9 31 1zm0 0c10-16 34-14 31-1-2 11-23 9-31 1z" fill="#e6b455"/>' +
+    '<circle cx="55" cy="27" r="6" fill="#c99a35"/>' +
+    '</svg>';
+  var SVG_CANDY = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 140">' +
+    '<path d="M40 130 V56 a28 28 0 0 1 56 0" fill="none" stroke="#f6f1e7" stroke-width="18" stroke-linecap="round"/>' +
+    '<path d="M40 130 V56 a28 28 0 0 1 56 0" fill="none" stroke="#d42a2a" stroke-width="18" stroke-linecap="round" stroke-dasharray="13 13"/>' +
+    '</svg>';
+  var SVG_SNOW = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+    '<g stroke="#dfe9ff" stroke-width="5" stroke-linecap="round" fill="none">' +
+    '<path d="M50 8v84M13 29l74 42M13 71l74-42"/>' +
+    '<path d="M50 8l-9 9M50 8l9 9M50 92l-9-9M50 92l9-9"/>' +
+    '<path d="M13 29l12-3M13 29l3 12M87 71l-12 3M87 71l-3-12"/>' +
+    '<path d="M13 71l3-12M13 71l12-3M87 29l-3 12M87 29l-12 3"/>' +
+    '</g></svg>';
+  var SVG_BAUBLE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 126">' +
+    '<defs><radialGradient id="xg" cx="0.38" cy="0.3" r="0.95">' +
+    '<stop offset="0" stop-color="#e0503f"/><stop offset="0.55" stop-color="#b3271e"/><stop offset="1" stop-color="#6e120d"/>' +
+    '</radialGradient></defs>' +
+    '<path d="M50 4v10" stroke="#e6b455" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="50" cy="21" r="7" fill="none" stroke="#e6b455" stroke-width="4"/>' +
+    '<rect x="38" y="28" width="24" height="15" rx="3" fill="#c99a35"/>' +
+    '<circle cx="50" cy="79" r="40" fill="url(#xg)"/>' +
+    '<ellipse cx="35" cy="63" rx="13" ry="8" fill="#ffffff" opacity="0.45" transform="rotate(-24 35 63)"/>' +
+    '<path d="M22 84q28 16 56 0" fill="none" stroke="#e6b455" stroke-width="4" stroke-linecap="round"/>' +
+    '<circle cx="50" cy="88" r="4" fill="#e6b455"/>' +
+    '</svg>';
+
   var deco = document.createElement('div');
   deco.id = 'halloweenDeco';
   deco.innerHTML =
@@ -50,12 +85,19 @@
   document.body.appendChild(deco);
 
   function setDeco(name) {
-    deco.classList.toggle('on', name === 'halloween');
+    var on = name === 'halloween' || name === 'christmas';
+    deco.classList.toggle('on', on);
+    deco.classList.toggle('christmas', name === 'christmas');
     if (name === 'halloween') {
       deco.querySelector('.deco-pumpkin-l').style.backgroundImage = svgUri(SVG_PUMPKIN);
       deco.querySelector('.deco-pumpkin-r').style.backgroundImage = svgUri(SVG_PUMPKIN);
       deco.querySelector('.deco-ghost-r').style.backgroundImage = svgUri(SVG_GHOST);
       deco.querySelector('.deco-ghost-l').style.backgroundImage = svgUri(SVG_GHOST);
+    } else if (name === 'christmas') {
+      deco.querySelector('.deco-pumpkin-l').style.backgroundImage = svgUri(SVG_GIFT);
+      deco.querySelector('.deco-pumpkin-r').style.backgroundImage = svgUri(SVG_BAUBLE);
+      deco.querySelector('.deco-ghost-r').style.backgroundImage = svgUri(SVG_CANDY);
+      deco.querySelector('.deco-ghost-l').style.backgroundImage = svgUri(SVG_SNOW);
     }
   }
 
@@ -83,6 +125,11 @@
         '<div><b>Halloween</b><span>Pumpkins, moonlight and orange</span></div>' +
         '<span class="badge">Active</span>' +
       '</button>' +
+      '<button class="theme-opt" data-theme="christmas">' +
+        '<img src="FBRP-Christmas.png" alt="Christmas logo" data-no-swap>' +
+        '<div><b>Christmas</b><span>Snow, candy canes and red &amp; green</span></div>' +
+        '<span class="badge">Active</span>' +
+      '</button>' +
       '<a class="gate-back" href="#" id="themeClose">Close</a>' +
     '</div>';
   document.body.appendChild(modal);
@@ -103,7 +150,7 @@
     var logo = LOGOS[name];
     document.querySelectorAll('img').forEach(function (img) {
       if (img.hasAttribute('data-no-swap')) { return; }
-      if (/FBRP(-Halloween)?\.png(\?.*)?$/.test(img.getAttribute('src') || '')) {
+      if (/FBRP(-(Halloween|Christmas))?\.png(\?.*)?$/.test(img.getAttribute('src') || '')) {
         img.setAttribute('src', logo);
       }
     });

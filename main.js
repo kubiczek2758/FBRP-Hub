@@ -33,7 +33,7 @@
         '<div class="egg-alert">UNAUTHORIZED BORDER CROSSING DETECTED</div>' +
         '<div class="egg-logo"><img src="FBRP.png" alt="FBRP"></div>' +
         '<div class="egg-sub">Just kidding — <b>Border Pass granted.</b></div>' +
-        '<div class="egg-stamp">FBRPTOP</div>' +
+        '<div class="egg-stamp">FBRPONTOP</div>' +
         '<div class="egg-hint">Click anywhere to close</div>' +
       '</div>';
     document.body.appendChild(overlay);
@@ -122,10 +122,10 @@ document.getElementById('copyCode').addEventListener('click', function () {
     setTimeout(() => { el.textContent = old; }, 1500);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText('RBPPP').then(done).catch(done);
+    navigator.clipboard.writeText('FBRPONTOP').then(done).catch(done);
   } else {
     const ta = document.createElement('textarea');
-    ta.value = 'RBPPP';
+    ta.value = 'FBRPONTOP';
     document.body.appendChild(ta);
     ta.select();
     try { document.execCommand('copy'); } catch (e) {}

@@ -55,6 +55,34 @@ html[data-theme="halloween"] {
   --muted: #ab9b84;
 }
 
+html[data-theme="christmas"] {
+  --blue: #b3271e;
+  --blue-bright: #e6b455;
+  --blue-soft: rgba(230, 180, 85, 0.14);
+  --blue-deep: #5e100c;
+  --glow-1: rgba(30, 122, 69, 0.16);
+  --glow-2: rgba(230, 180, 85, 0.08);
+  --shadow-logo: rgba(230, 180, 85, 0.4);
+  --shadow-logo-big: rgba(179, 39, 30, 0.5);
+  --shadow-btn: rgba(179, 39, 30, 0.4);
+  --shadow-btn-hover: rgba(230, 180, 85, 0.5);
+  --shadow-banner: rgba(179, 39, 30, 0.3);
+  --shadow-card-hover: rgba(230, 180, 85, 0.16);
+  --accent-line: rgba(230, 180, 85, 0.45);
+  --accent-line-2: rgba(230, 180, 85, 0.5);
+  --accent-line-3: rgba(230, 180, 85, 0.35);
+  --accent-line-soft: rgba(230, 180, 85, 0.3);
+  --accent-faint: rgba(230, 180, 85, 0.06);
+  --banner-alt-1: #0d2318;
+  --banner-alt-2: #07120c;
+  --bg: #060b08;
+  --bg-2: #0a130d;
+  --card: #0e1a12;
+  --line: rgba(230, 180, 85, 0.12);
+  --text: #eef5ee;
+  --muted: #93a893;
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -873,71 +901,6 @@ td.abbr {
 .rule-item p { color: var(--muted); }
 .rule-item b { color: var(--text); font-weight: 700; }
 
-/* ---------- departments ---------- */
-.dept-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 18px;
-}
-
-.dept-card {
-  position: relative;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-}
-
-.dept-card::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--blue), var(--blue-bright));
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-
-.dept-card:hover {
-  border-color: var(--accent-line);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 40px var(--shadow-card-hover);
-}
-
-.dept-card:hover::after { opacity: 1; }
-
-.dept-tag {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--blue-bright);
-  margin-bottom: 12px;
-}
-
-.dept-card h3 {
-  font-size: 1.18rem;
-  letter-spacing: 0.02em;
-  margin-bottom: 10px;
-}
-
-.dept-card p {
-  color: var(--muted);
-  font-size: 0.93rem;
-  flex: 1;
-}
-
-.dept-card .btn {
-  margin-top: 20px;
-  align-self: flex-start;
-  padding: 11px 22px;
-  font-size: 0.9rem;
-}
-
 /* ---------- gallery carousel ---------- */
 .carousel {
   position: relative;
@@ -967,7 +930,7 @@ td.abbr {
 }
 
 .car-slide::after {
-  content: "FBRPTOP";
+  content: "FBRPONTOP";
   position: absolute;
   top: 50%;
   left: 50%;
@@ -1438,6 +1401,55 @@ td.abbr {
 
 @media (max-width: 700px) {
   #halloweenDeco.on { display: none; }
+}
+
+/* ---------- christmas side decorations ---------- */
+#halloweenDeco.christmas .deco-pumpkin-l {
+  left: -32px;
+  top: 50%;
+  width: 120px;
+  height: 126px;
+  opacity: 1;
+  animation: decoBob 6s ease-in-out infinite;
+}
+
+#halloweenDeco.christmas .deco-ghost-r {
+  right: -26px;
+  top: 22%;
+  width: 86px;
+  height: 132px;
+  opacity: 1;
+  animation: decoFloat 6.5s ease-in-out infinite;
+}
+
+#halloweenDeco.christmas .deco-ghost-l {
+  left: -18px;
+  top: 13%;
+  width: 78px;
+  height: 78px;
+  opacity: 0.9;
+  animation: decoSpin 12s linear infinite;
+}
+
+#halloweenDeco.christmas .deco-pumpkin-r {
+  right: -30px;
+  bottom: 12%;
+  width: 104px;
+  height: 128px;
+  opacity: 0.95;
+  animation: decoBob 7s ease-in-out 0.5s infinite;
+}
+
+@keyframes decoSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 1100px) {
+  #halloweenDeco.christmas .deco-pumpkin-l { width: 84px; height: 88px; left: -24px; }
+  #halloweenDeco.christmas .deco-ghost-r { width: 60px; height: 92px; right: -20px; }
+  #halloweenDeco.christmas .deco-ghost-l { width: 54px; height: 54px; }
+  #halloweenDeco.christmas .deco-pumpkin-r { width: 74px; height: 92px; right: -22px; }
 }
 
 /* ===== styled scrollbar ===== */
